@@ -587,6 +587,16 @@ strong {
   color: #8fe6ff;
 }
 
+.start-card .version-code {
+  justify-self: center;
+  padding: 4px 8px;
+  border: 2px solid #3d4667;
+  background: #111827;
+  color: #ffe66b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .start-card button,
 .mode-option {
   justify-self: center;

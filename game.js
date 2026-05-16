@@ -33,6 +33,7 @@
     pauseLength: document.getElementById("pauseLengthText"),
     pauseEnemy: document.getElementById("pauseEnemyText"),
     pauseHazard: document.getElementById("pauseHazardText"),
+    pauseRespawn: document.getElementById("pauseRespawnText"),
     pauseLife: document.getElementById("pauseLifeText"),
     pauseCoin: document.getElementById("pauseCoinText"),
     pausePosition: document.getElementById("pausePositionText"),
@@ -65,6 +66,9 @@
   const FALL_DEATH_Y = ROWS * TILE + 24;
   const NORMAL_HEIGHT = 28;
   const CROUCH_HEIGHT = 17;
+  const MESSAGE_DURATION_FRAMES = 60;
+  const RESPAWN_REWARD_THRESHOLD = 50;
+  const RESPAWN_REWARD_COINS = 100;
   const ITEM_COSTS = {
     life: 100,
     anchor: 30,
@@ -208,6 +212,8 @@
 
   const state = {
     levelNo: 1,
+    activeLevelNo: 0,
+    levelRespawnCount: 0,
     coins: 0,
     lives: 3,
     mode: "easy",
@@ -386,6 +392,8 @@
 
   function resetRun() {
     state.levelNo = 1;
+    state.activeLevelNo = 0;
+    state.levelRespawnCount = 0;
     state.coins = 0;
     state.lives = 3;
     state.gameOver = false;
@@ -417,6 +425,10 @@
   }
 
   function startLevel(levelNo, keepRun) {
+    if (state.activeLevelNo !== levelNo) {
+      state.activeLevelNo = levelNo;
+      state.levelRespawnCount = 0;
+    }
     level = generateLevel(levelNo);
     const spawnY = (level.spawnRow * TILE) - NORMAL_HEIGHT;
     player = {
@@ -1003,6 +1015,7 @@
     ui.pauseLength.textContent = `${level.width} 格`;
     ui.pauseEnemy.textContent = `${aliveEnemies} / ${level.enemies.length}`;
     ui.pauseHazard.textContent = String(level.hazards.length);
+    ui.pauseRespawn.textContent = String(state.levelRespawnCount);
     ui.pauseLife.textContent = String(state.lives);
     ui.pauseCoin.textContent = String(state.coins);
     ui.pausePosition.textContent = `${Math.floor(player.x / TILE)}, ${Math.floor(player.y / TILE)}`;
@@ -1138,6 +1151,13 @@
     playSfx(reason === "fall" ? "fall" : "hurt");
 
     if (state.lives <= 0) {
+      state.levelRespawnCount += 1;
+      const earnedRespawnReward = state.levelRespawnCount > RESPAWN_REWARD_THRESHOLD;
+      if (earnedRespawnReward) {
+        state.coins += RESPAWN_REWARD_COINS;
+        playSfx("coin");
+      }
+
       player.x = level.spawnX;
       player.y = level.spawnRow * TILE - NORMAL_HEIGHT;
       player.w = 12;
@@ -1153,7 +1173,13 @@
       state.anchor = null;
       state.projectiles = [];
       cameraX = 0;
-      showMessage("生命耗尽", "已回到本关起点，生命恢复为 3", 120);
+      showMessage(
+        "生命耗尽",
+        earnedRespawnReward
+          ? `第 ${state.levelRespawnCount} 次回出生点，奖励 ${RESPAWN_REWARD_COINS} 金币`
+          : `第 ${state.levelRespawnCount} 次回出生点，生命恢复为 3`,
+        120
+      );
       updateHud();
       return;
     }
@@ -1479,11 +1505,11 @@
     }
   }
 
-  function showMessage(title, subtitle, frames) {
+  function showMessage(title, subtitle, frames = MESSAGE_DURATION_FRAMES) {
     ui.title.textContent = title;
     ui.subtitle.textContent = subtitle;
     ui.message.classList.add("show");
-    state.messageTimer = frames;
+    state.messageTimer = Number.isFinite(frames) ? MESSAGE_DURATION_FRAMES : frames;
   }
 
   function initAudio() {
