@@ -310,17 +310,17 @@
       event.preventDefault();
     }
     if (state.pauseOpen) {
-      if (key === "escape") closePause();
+      if (key === "escape" && !keys[key]) closePause();
       keys[key] = true;
       return;
     }
     if (state.helpOpen) {
-      if (key === "escape") closeHelp();
+      if (key === "escape" && !keys[key]) closeHelp();
       keys[key] = true;
       return;
     }
     if (state.shopOpen) {
-      if (key === "escape") closeShop();
+      if (key === "escape" && !keys[key]) closeShop();
       keys[key] = true;
       return;
     }
@@ -335,17 +335,22 @@
       keys[key] = true;
       return;
     }
+    if (key === "escape") {
+      if (!keys[key]) openPause();
+      keys[key] = true;
+      return;
+    }
     if (!keys[key]) {
       if (key === "w") jumpBuffer = 12;
-      if (key === "p") useAnchorItem();
-      if (key === "o") useBeamItem();
+      if (key === "o") useAnchorItem();
+      if (key === "p") useBeamItem();
       if (key === "i") useLifeItem();
       if (key === "r") {
         if (state.gameOver) {
           newRun();
         } else {
           startLevel(state.levelNo, true);
-          showMessage("本关已重开", "P 使用锚点 / O 发射光球 / I 使用树叶", 95);
+          showMessage("本关已重开", "O 使用锚点 / P 发射光球 / I 使用树叶", 95);
         }
       }
     }
@@ -421,7 +426,7 @@
     state.started = true;
     ui.startScreen.classList.add("hidden");
     startMusic();
-    showMessage(`第 1 关：${getModeSettings().label}`, "右上角房子进商店 / I 树叶 / P 锚点 / O 光球", 150);
+    showMessage(`第 1 关：${getModeSettings().label}`, "右上角房子进商店 / I 树叶 / O 锚点 / P 光球 / ESC 暂停", 150);
   }
 
   function startLevel(levelNo, keepRun) {
@@ -1084,7 +1089,7 @@
     }
 
     if (!player.onGround) {
-      showMessage("只能放在地面", "落地后再按 P 放置", 70);
+      showMessage("只能放在地面", "落地后再按 O 放置", 70);
       return;
     }
 
@@ -1094,7 +1099,7 @@
       x: player.x,
       bottom: player.y + player.h,
     };
-    showMessage("锚点已放置", "再次按 P 返回这里", 80);
+    showMessage("锚点已放置", "再次按 O 返回这里", 80);
     playSfx("coin");
     updateHud();
   }

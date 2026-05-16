@@ -15,11 +15,11 @@
           <span class="item-icon leaf-icon"></span>
           <strong id="lifeItemText">0</strong>
         </button>
-        <button class="item-slot" id="anchorSlot" type="button" title="P：放置或返回锚点小树">
+        <button class="item-slot" id="anchorSlot" type="button" title="O：放置或返回锚点小树">
           <span class="item-icon tree-icon"></span>
           <strong id="anchorItemText">0</strong>
         </button>
-        <button class="item-slot" id="beamSlot" type="button" title="O：发射龟派气功">
+        <button class="item-slot" id="beamSlot" type="button" title="P：发射龟派气功">
           <span class="item-icon gas-icon"></span>
           <strong id="beamItemText">0</strong>
         </button>
@@ -29,7 +29,7 @@
         <button class="home-button" id="homeButton" type="button" aria-label="打开商店" title="商店">
           <span class="house-shape" aria-hidden="true"></span>
         </button>
-        <button class="pause-button" id="pauseButton" type="button" aria-label="暂停游戏" title="暂停">
+        <button class="pause-button" id="pauseButton" type="button" aria-label="暂停游戏" title="ESC：暂停游戏">
           <span class="pause-shape" aria-hidden="true"></span>
         </button>
       </div>
@@ -54,7 +54,7 @@
       </div>
       <div class="message" id="message">
         <strong>Pixel Gate Runner</strong>
-        <span>W 跳跃 / P 锚点 / O 龟派气功 / R 重开</span>
+        <span>W 跳跃 / O 锚点 / P 龟派气功 / ESC 暂停 / R 重开</span>
       </div>
       <div class="shop-screen hidden" id="shopScreen">
         <div class="shop-card">
@@ -73,13 +73,13 @@
             <article class="shop-item">
               <span class="item-icon tree-icon"></span>
               <h3>锚点小树</h3>
-              <p>站在地面按 P 放置，再按 P 传送回锚点。</p>
+              <p>站在地面按 O 放置，再按 O 传送回锚点。</p>
               <button type="button" data-buy="anchor">购买 30</button>
             </article>
             <article class="shop-item">
               <span class="item-icon gas-icon"></span>
               <h3>龟派气功</h3>
-              <p>按 O 向前发射光球，击败敌人奖励 15 金币。</p>
+              <p>按 P 向前发射光球，击败敌人奖励 15 金币。</p>
               <button type="button" data-buy="beam">购买 30</button>
             </article>
           </div>
@@ -131,8 +131,8 @@
               <h3>基础操作</h3>
               <ul>
                 <li>W 跳跃，双击 W 可以二段跳。</li>
-                <li>A / D 左右移动，S 蹲下，R 重开本关。</li>
-                <li>I 使用生命树叶，P 放置或返回锚点，O 发射龟派气功。</li>
+                <li>A / D 左右移动，S 蹲下，R 重开本关，ESC 暂停或继续。</li>
+                <li>I 使用生命树叶，O 放置或返回锚点，P 发射龟派气功。</li>
                 <li>右上角房子进入商店，暂停按钮查看本关和角色信息。</li>
               </ul>
             </section>
@@ -148,7 +148,7 @@
               <h3>击杀敌人方法</h3>
               <ul>
                 <li>从敌人上方踩下可以击败敌人，并获得少量金币。</li>
-                <li>购买龟派气功后，按 O 发射光球；光球击败敌人奖励 15 金币。</li>
+                <li>购买龟派气功后，按 P 发射光球；光球击败敌人奖励 15 金币。</li>
                 <li>敌人碰到角色侧面会造成伤害，受伤后会短暂无敌。</li>
               </ul>
             </section>
@@ -156,7 +156,7 @@
               <h3>商店和道具</h3>
               <ul>
                 <li>生命树叶：100 金币，使用后生命 +1。</li>
-                <li>锚点小树：30 金币，只能站在地面放置；再次按 P 可传送回锚点。</li>
+                <li>锚点小树：30 金币，只能站在地面放置；再次按 O 可传送回锚点。</li>
                 <li>龟派气功：30 金币，每次购买增加 1 次发射次数。</li>
               </ul>
             </section>
@@ -167,7 +167,7 @@
         <div class="start-card">
           <div class="start-main">
             <h1>Pixel Gate Runner</h1>
-            <span class="version-code">版本代码：V0.001</span>
+            <span class="version-code">版本代码：V0.002</span>
             <p>彩色 2D 马赛克平台闯关</p>
             <button id="startButton" type="button">开始游戏</button>
             <span>W 跳跃 / 双击 W 二段跳 / A 左移 / S 蹲下 / D 右移</span>

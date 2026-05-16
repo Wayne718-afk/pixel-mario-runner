@@ -701,6 +701,14 @@ strong {
   }
 
   .start-card {
+    gap: 8px;
+    padding: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.72fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .start-card {
     grid-template-columns: 1fr;
     max-height: 94%;
     overflow: auto;
